@@ -15,4 +15,4 @@ AWS Aurora
 Bcrypt
 JWT
 
-Since this is a evolving project, the language and technology will probaly change.
+Since this is a evolving project, the language and technology will probably change.
