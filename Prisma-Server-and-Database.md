@@ -1,17 +1,23 @@
-Prisma is a used to simplify database workflows.
+**Prisma**
 
-Client/Application-API Server/Data Access Layer(Prisma)/Database
+> Prisma is a used to simplify database workflows, it is the data access layer which sits between the application API server and the database.
+
+**Architecture** 
+> Client
+> Application-API Server
+> Data Access Layer(Prisma)
+> Database
 
 After making changes to the datamodel, redeploy the Prisma datamodel
-`prisma deploy`
+>`prisma deploy`
 Prisma client is based on the datamodel, and needs to be regenerated everytime the model is updated
-`prisma generate`
+>`prisma generate`
 
 
-Example schema:
+##Example schema:
 
-# Update Vendor Schema
-1. `server/src/schema.graphql` and `server/prisma/datamodel.prisma` add new fields
+### Update Vendor Schema
+ `server/src/schema.graphql` and `server/prisma/datamodel.prisma` add new fields
     ```
     type Vendor {
       id: ID!
@@ -30,7 +36,8 @@ Example schema:
     type Mutation {
     addVendor(name: String!, contact: String!, address: String!, addressTwo: String!, city: String!, state: String!, country: String!, contact: String!, phone: String!): Vendor! }
     ```
-2. `server/src/resolvers/Mutation.js` Update addVendor mutation to include new fields
+Update mutation resolver to allow addVendor method to take in new fields
+ `server/src/resolvers/Mutation.js` Update addVendor mutation to include new fields
   ```
   function addVendor(parent, args, context, info) {
   const userId = getUserId(context)
@@ -47,9 +54,9 @@ Example schema:
   })
 }
   ```
-3. prisma deploy to update the graphQL schema
-4. yarn start to deploy graphyQl playground
-
+Run `prisma deploy` to update the graphQL schema and prisma schema
+Run `yarn start` to deploy graphyQl playground and test the new mutation
+Add below query
 ```
 mutation {
   addVendor(
