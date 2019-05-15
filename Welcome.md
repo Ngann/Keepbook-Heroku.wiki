@@ -4,7 +4,7 @@ This is a data entry application built using technologies which interest me. My 
 
 This wiki is a collection of notes to help remind me of how this project came to be. 
 
-The current technology uses:
+The current technology used:
 Javascript
 React
 Materialize / Material UI
