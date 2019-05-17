@@ -75,7 +75,7 @@ mutation {
   }
 }
 ```
-If the mutation is successful the output be the data of the new vendor created:
+If the mutation is successful the output will be the data of the new vendor created:
 
 ```graphql
 {
