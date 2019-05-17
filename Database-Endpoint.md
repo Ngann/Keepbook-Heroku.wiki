@@ -8,7 +8,7 @@ server/prisma/prisma.yml
 src/generated/prisma-client/index.js
 ```
 
-To create a new database, clear out the endpoints, run prisma deploy and the terminal will walk you through as series of questions to create the new database.
+To create a new database, clear out the endpoints, run prisma deploy and the terminal will walk you through series of questions to create the new database.
 ```
 prisma deploy
 ````
