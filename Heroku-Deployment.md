@@ -24,4 +24,4 @@ For existing repositories, simply add the heroku remote
 $ heroku git:remote -a project-123
 ```
 
-*Side not since this project is has a server and a client, we may need two Heroku App, one for the client and one for the server. How true this is, we're still looking into it.
+*Side note since this project is has a server and a client, we may need two Heroku Apps, one for the client and one for the server. How true this is, we're still looking into it.
