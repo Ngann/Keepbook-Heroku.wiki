@@ -17,4 +17,4 @@ The current technology used:
 - Bcrypt
 - JWT
 
-Since this is a evolving project, the language and technology will probably change.
+Since this is an evolving project, change is expected.
