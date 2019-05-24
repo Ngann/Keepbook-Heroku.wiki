@@ -54,5 +54,5 @@ Fragement
 Example:
 
 Operation name
-Exmaple:
+Example:
 
