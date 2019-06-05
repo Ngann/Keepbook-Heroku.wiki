@@ -1,5 +1,61 @@
 Work in Progress...
 
+One to Many relationships
+
+```graphql
+
+type Vendor {
+  id: ID!
+  createdAt: DateTime!
+  name: String!
+  contact: String!
+  address: String!
+  addressTwo: String!
+  city: String!
+  state: String!
+  country: String!
+  postedBy: User
+  bills: [Bill]
+  accounts: [Account]
+}
+
+type Bill {
+  id: ID!
+  vendor: String!
+  date: String!
+  account: String!
+  amount: Int!
+  postedBy: User
+  vendorId: Vendor
+  accountId: Account
+}
+
+
+type Mutation {
+  createBill(vendor: String, date: String!, account: String!, amount: Int!): Bill
+}
+
+function createBill(parent, args, context) {
+  return context.prisma.createBill({
+    vendor: args.vendor,
+    date: args.date,
+    account: args.account,
+    amount: args.amount,
+    vendorId: {connect: {id: args.vendor}},
+    accountId: {connect: {id: args.account}},
+  })
+}
+
+function vendorId(parent, args, context){
+  return context.prisma.bill({id: parent.id}).vendorId()
+}
+
+function bills(parent, args, context) {
+  return context.prisma.vendor({ id: parent.id }).bills()
+}
+
+```
+
 ### Type System
 
 #### Scalar Types
@@ -119,3 +175,4 @@ String! : exclamation mark is non-nullable and will always give a value in a que
 [Vendor!]! : an array of Vendor objects, non-nullable.
 
 https://graphql.github.io/learn/schema/
+
