@@ -24,4 +24,60 @@ For existing repositories, simply add the heroku remote
 $ heroku git:remote -a project-123
 ```
 
-*Side note since this project is has a server and a client, we may need two Heroku Apps, one for the client and one for the server. How true this is, we're still looking into it.
+## Deploying Node Server React Front End
+https://daveceddia.com/deploy-react-express-app-heroku/
+
+Simple setup demo per blog
+```
+$ mkdir rando; cd rando
+$ yarn init -y
+$ yarn add express password-generator
+
+Heroku
+$ git init
+$ echo node_modules > .gitignore
+$ git add .
+$ git commit -m "Initial commit"
+$ heroku create
+$ git push heroku master 
+
+<your url>/api/passwords
+
+Create React App
+$ yarn global add create-react-app
+$ create-react-app client
+add a “proxy” key in package.json like this:
+"proxy": "http://localhost:5000"
+
+Server scripts for postbuild:
+"scripts": {
+  "start": "node index.js",
+  "heroku-postbuild": "cd client && yarn && yarn run build"
+}
+
+Deploy:
+$ git add .
+$ git commit -m "Ready for awesome"
+
+$ git push heroku master
+
+```
+
+For Keepbook, the application uses Apollo Websockets, in order for the Client to connect to the Server, the end for localhost needs to be updated to the Heroku app name:
+```
+const GRAPHQL_ENDPOINT = `ws://localhost:${port}`;
+const GRAPHQL_ENDPOINT = `wss://keepbook-123.herokuapp.com`;
+```
+
+Once deployed, the Login function will allow users to login in and sign up. However, React routing will not work. The server/index.js needs the below update for routing to work. 
+
+```
+if (process.env.NODE_ENV === 'production') {
+	server.use(express.static('client/build'));
+}
+
+server.get('*', (request, response) => {
+	response.sendFile(path.join(__dirname, 'client/build', 'index.html'));
+});
+```
+
