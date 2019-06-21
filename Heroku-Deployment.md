@@ -63,13 +63,13 @@ $ git push heroku master
 
 ```
 
-For Keepbook, the application uses Apollo Websockets, in order for the Client to connect to the Server, the end for localhost needs to be updated to the Heroku app name:
+Since my application uses Apollo WebSockets, the endpoints for localhost must be updated to the Heroku app name:
 ```
 const GRAPHQL_ENDPOINT = `ws://localhost:${port}`;
 const GRAPHQL_ENDPOINT = `wss://keepbook-123.herokuapp.com`;
 ```
 
-Once deployed, the Login function will allow users to login in and sign up. However, React routing will not work. The server/index.js needs the below update for routing to work. 
+Once deployed, users will be able to login and signup. However, React routing will not work. The server/index.js needs the below update for routing to work. 
 
 ```
 if (process.env.NODE_ENV === 'production') {
