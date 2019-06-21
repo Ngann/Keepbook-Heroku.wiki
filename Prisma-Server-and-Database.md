@@ -101,6 +101,8 @@ If the mutation is successful the output will be the data of the new vendor crea
 |:------|:----------|
 | `prisma deploy` | After making changes to the data model, redeploy the Prisma data model |
 | `prisma generate`| Prisma client is based on the data model and needs to be regenerated every time the model is updated|
+| `prisma seed`| prisma.yml |
+| `prisma export`| will create a zip file to import to new service `prisma import --data __DATA__` |
 
 
 
